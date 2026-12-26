@@ -1,0 +1,41 @@
+/* Jesus Murphy! pages: the game's road-sign look. Fonts: Alfa Slab One and Overpass, SIL Open Font License 1.1 (licences in fonts/). */
+@font-face { font-family: 'Alfa Slab One'; src: url('fonts/AlfaSlabOne-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Overpass'; src: url('fonts/Overpass-Variable.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+:root { --sign: #FFC43D; --ink: #1D1B23; --paper: #FBF6EC; --sky: #B6A3F2; --sky2: #FFB59E; --red: #E4384E; --muted: #5C5868; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 17px/1.6 Overpass, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--paper); }
+a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--red); }
+.mast { background: linear-gradient(180deg, var(--sky) 0%, #D9B8F0 55%, var(--sky2) 100%); padding: 44px 20px 40px; border-bottom: 4px solid var(--ink); }
+.mast-inner { max-width: 880px; margin: 0 auto; display: grid; grid-template-columns: 120px 1fr; gap: 22px; align-items: center; }
+.mast.small .mast-inner { grid-template-columns: 1fr; }
+.icon { width: 120px; height: 120px; border-radius: 27px; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); }
+.kicker { font: 800 12px/1 Overpass, sans-serif; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 8px; }
+h1 { font: 400 clamp(38px, 7vw, 64px)/1 'Alfa Slab One', Georgia, serif; margin: 0; letter-spacing: .01em; }
+.tag { margin: 10px 0 0; font-weight: 600; font-size: 18px; }
+nav { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+nav a, .btn { display: inline-block; background: var(--sign); border: 3px solid var(--ink); border-radius: 10px; padding: 6px 13px 4px; font: 800 13px/1.3 Overpass, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; box-shadow: 0 3px 0 var(--ink); }
+nav a:hover, .btn:hover { color: var(--ink); transform: translateY(1px); box-shadow: 0 2px 0 var(--ink); }
+main { max-width: 880px; margin: 0 auto; padding: 8px 20px 40px; }
+section { padding: 26px 0 6px; border-bottom: 2px dashed #D8D0C2; }
+section:last-child { border-bottom: 0; }
+.eyebrow { font: 800 12px/1 Overpass, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 6px; }
+h2 { font: 400 28px/1.15 'Alfa Slab One', Georgia, serif; margin: 0 0 10px; }
+h3 { font: 800 17px/1.3 Overpass, sans-serif; margin: 18px 0 4px; letter-spacing: .02em; }
+.plate { background: var(--sign); border: 3px solid var(--ink); border-radius: 14px; padding: 14px 18px; box-shadow: 0 4px 0 var(--ink); margin: 14px 0; }
+.plate .addr { font: 400 clamp(17px, 5.2vw, 22px)/1.2 'Alfa Slab One', Georgia, serif; overflow-wrap: anywhere; text-decoration: none; }
+.muted { color: var(--muted); font-size: 15px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.shots img { width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 12px; display: block; }
+details { border: 3px solid var(--ink); border-radius: 12px; margin: 10px 0; background: #fff; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 800; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-block; width: 1.1em; font-weight: 900; color: var(--red); }
+details[open] summary::before { content: "\2212"; }
+details > div { padding: 0 14px 6px 32px; }
+details > div p:first-child { margin-top: 2px; }
+footer { border-top: 4px solid var(--ink); background: var(--ink); color: #EFE8DA; padding: 18px 20px 26px; font-size: 14px; }
+footer .in { max-width: 880px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+footer a { color: #EFE8DA; }
+@media (max-width: 560px) { .mast-inner { grid-template-columns: 84px 1fr; gap: 14px; } .icon { width: 84px; height: 84px; border-radius: 19px; } }
